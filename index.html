@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promoção Express · Canais no WhatsApp</title>
+<meta name="description" content="Receba as melhores promoções da Amazon, Mercado Livre e Shopee direto no seu WhatsApp.">
+<meta property="og:title" content="Promoção Express · Canais no WhatsApp">
+<meta property="og:description" content="Escolha seu canal e receba as melhores promoções direto no WhatsApp.">
+<meta property="og:image" content="img/promocao.jpg">
+<link rel="icon" href="img/promocao.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF; --surface:#FFFFFF; --text:#16181D; --muted:#5E636E; --line:#E6E7EB;
+    --red:#D7141A; --red-dark:#B90F14; --yellow:#FFC928; --green:#14854A; --green-hover:#0F6E3C;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.04);
+  }
+  :root[data-theme="dark"]{
+    --bg:#111317; --surface:#1A1D23; --text:#F2F3F5; --muted:#A7ACB6; --line:#2A2E36;
+    --shadow:none;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+  a{color:inherit}
+
+  header{background:var(--surface);border-bottom:1px solid var(--line)}
+  .top{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:52px;height:52px;border-radius:50%}
+  .brand b{font-weight:900;font-style:italic;font-size:22px;color:var(--red);letter-spacing:-.5px;line-height:1}
+  .brand small{display:block;font-weight:800;font-size:11px;letter-spacing:4px;color:var(--text);margin-top:3px}
+  .theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer}
+  .theme:hover{border-color:var(--muted)}
+
+  .banner{background:var(--red);color:#fff;text-align:center;font-weight:800;font-size:clamp(15px,2.4vw,21px);padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .banner svg{flex-shrink:0}
+
+  main{max-width:560px;margin:0 auto;padding:40px 16px 56px}
+  .intro{text-align:center;margin-bottom:28px}
+  .intro h1{font-size:clamp(26px,5vw,32px);font-weight:800;margin:10px 0 6px;letter-spacing:-.5px}
+  .intro p{margin:0;color:var(--muted);font-size:15px}
+
+  .cat{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:26px 4px 10px}
+  .card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-1px);border-color:var(--yellow)}
+  .card img{width:56px;height:56px;border-radius:50%;flex-shrink:0}
+  .info{flex:1;min-width:0}
+  .info strong{display:block;font-size:16px;font-weight:700;line-height:1.25}
+  .info span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .btn{flex-shrink:0;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  .btn:hover{background:var(--green-hover)}
+  .btn.off{background:var(--line);color:var(--muted);pointer-events:none}
+
+  .follow{text-align:center;margin-top:36px}
+  .follow p{color:var(--muted);font-size:14px;margin:0 0 12px}
+  .xbtn{display:inline-flex;align-items:center;gap:10px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;min-height:44px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 32px;max-width:560px;margin:0 auto;line-height:1.5}
+
+  @media (max-width:420px){
+    .card{gap:10px;padding:10px 12px}
+    .card img{width:48px;height:48px}
+    .btn{padding:10px 14px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="./">
+      <img src="img/promocao.jpg" alt="Logo Promoção Express">
+      <span><b>Promoção</b><small>EXPRESS</small></span>
+    </a>
+    <button class="theme" id="theme" type="button" aria-label="Alternar modo escuro">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="banner">
+  <svg width="16" height="22" viewBox="0 0 120 160" aria-hidden="true"><path d="M78 0 L10 92 H54 L34 160 L112 58 H66 Z" fill="#FFC928"/></svg>
+  Receba as melhores promoções direto no seu WhatsApp!
+</div>
+
+<main>
+  <div class="intro">
+    <h1>Canais no WhatsApp</h1>
+    <p>Escolha seu canal e receba ofertas do seu segmento</p>
+  </div>
+  <div id="lista"></div>
+
+  <div class="follow">
+    <p>Novos canais chegando sempre. Siga no X pra não perder nada!</p>
+    <a class="xbtn" href="https://x.com/promocaoExpress" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      @promocaoExpress no X
+    </a>
+  </div>
+</main>
+
+<footer>Perfil independente de divulgação de ofertas, sem vínculo com as lojas citadas. Preços e cupons sujeitos a alteração pelas lojas.</footer>
+
+<script>
+/* ===================================================================
+   EDITE AQUI: cole o link de cada canal entre as aspas de "link".
+   Para criar uma nova categoria, é só usar um nome novo em "categoria".
+   Canal sem link aparece com o botão "Em breve".
+   =================================================================== */
+const CANAIS = [
+  { categoria: "Promoções gerais", nome: "Promoção Express",        descricao: "Amazon, Mercado Livre e Shopee", logo: "img/promocao.jpg", link: "" },
+  { categoria: "Tecnologia",       nome: "Express PC e Periféricos", descricao: "Hardware, notebooks e periféricos", logo: "img/pc.jpg",       link: "" },
+  { categoria: "Moda",             nome: "Tênis Express",           descricao: "Tênis masculino e feminino",     logo: "img/tenis.jpg",    link: "" },
+  { categoria: "Moda",             nome: "Moda Express",            descricao: "Roupas masculinas e femininas",  logo: "img/moda.jpg",     link: "" },
+  { categoria: "Casa",             nome: "Casa Express",            descricao: "Utilidades e produtos para casa", logo: "img/casa.jpg",    link: "" },
+];
+/* =================================================================== */
+
+const lista = document.getElementById('lista');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ultima = null, html = '';
+for (const c of CANAIS) {
+  if (c.categoria !== ultima) { html += `<div class="cat">${esc(c.categoria)}</div>`; ultima = c.categoria; }
+  const ok = c.link && c.link.startsWith('http');
+  html += `<div class="card">
+    <img src="${esc(c.logo)}" alt="" loading="lazy">
+    <div class="info"><strong>${esc(c.nome)}</strong><span>${esc(c.descricao)}</span></div>
+    ${ok ? `<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">Entrar</a>` : `<span class="btn off">Em breve</span>`}
+  </div>`;
+}
+lista.innerHTML = html;
+
+const root = document.documentElement;
+let tema = null;
+try { tema = localStorage.getItem('tema'); } catch (e) {}
+if (!tema) tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+root.dataset.theme = tema;
+document.getElementById('theme').addEventListener('click', () => {
+  tema = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = tema;
+  try { localStorage.setItem('tema', tema); } catch (e) {}
+});
+</script>
+</body>
+</html>
